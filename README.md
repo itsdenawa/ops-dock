@@ -1,52 +1,44 @@
-# OpsDock
+<p align="center">
+  <img src="public/brand/opsdock-icon.svg" alt="OpsDock" width="96" />
+</p>
 
-A local desktop application for managing deployed projects on VPS servers over SSH.
+<h1 align="center">OpsDock</h1>
 
-The MVP is a single-user Tauri + React application with local SQLite storage, OS
-keychain-backed secrets, YAML import/export, remote project status checks, SFTP
-file editing, an SSH terminal, and command presets.
+<p align="center">
+  A local desktop control panel for managing VPS projects over SSH.
+</p>
 
-## Development Stages
+<p align="center">
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-universal-252B38?logo=apple&logoColor=white" />
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-x64-3164E8?logo=windows&logoColor=white" />
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-DEB%20%7C%20AppImage-1FB8AA?logo=linux&logoColor=white" />
+</p>
 
-1. Product specification, screens, API contract, and YAML schema.
-2. Tauri v2 + React + TypeScript bootstrap.
-3. SQLite persistence and core models.
-4. Projects table and editing UI.
-5. Keychain and SSH connection checks.
-6. Health checks and aggregated project status.
-7. SFTP file browser and guarded remote editing.
-8. Interactive SSH terminal.
-9. Command presets and run history.
-10. YAML import/export.
-11. Security hardening.
-12. Tests.
-13. Packaging and release.
+## Download
 
-## MVP Boundaries
+| Platform | Builds |
+| --- | --- |
+| macOS | [DMG](https://github.com/itsdenawa/ops-dock/releases/download/v0.1.0/OpsDock_0.1.0_universal.dmg) · [App bundle](https://github.com/itsdenawa/ops-dock/releases/download/v0.1.0/OpsDock_universal.app.tar.gz) |
+| Windows | [Setup EXE](https://github.com/itsdenawa/ops-dock/releases/download/v0.1.0/OpsDock_0.1.0_x64-setup.exe) · [MSI](https://github.com/itsdenawa/ops-dock/releases/download/v0.1.0/OpsDock_0.1.0_x64_en-US.msi) |
+| Linux | [AppImage](https://github.com/itsdenawa/ops-dock/releases/download/v0.1.0/OpsDock_0.1.0_amd64.AppImage) · [DEB](https://github.com/itsdenawa/ops-dock/releases/download/v0.1.0/OpsDock_0.1.0_amd64.deb) |
 
-Included:
+Downloads become public after the draft release is published. Builds are unsigned
+for now, so macOS Gatekeeper and Windows SmartScreen may show warnings.
 
-- Projects and servers CRUD.
-- SSH credential references with secrets stored outside the database.
-- Manual HTTP, SSH, SSL expiry, and payment due health checks with aggregated
-  project status.
-- SFTP file browsing and text file editing with backup/conflict protection.
-- xterm.js-powered SSH terminal.
-- Command presets with preview, confirmation, live output, and run history.
-- YAML export/import without secrets.
+## What You Can Do
 
-Excluded from MVP:
+- Manage local records for projects, servers, and SSH credential references.
+- Store secrets in the OS keychain instead of the app database.
+- Run manual HTTP, SSH, SSL expiry, and payment due checks.
+- Browse and edit remote text files over SFTP with backup and conflict guards.
+- Open interactive SSH terminal sessions.
+- Create reusable command presets with variable previews, confirmation, live
+  output, cancellation, and run history.
+- Import and export non-secret YAML configuration.
 
-- Kubernetes.
-- Multi-user/team mode.
-- Cloud synchronization.
-- Full CI/CD platform features.
-- Web version.
-- Full remote IDE features such as global server search, chmod/chown, diff tabs.
+## Development
 
-## Scripts
-
-- `npm run dev` - start the Vite web preview on `127.0.0.1:1421`.
+- `npm run dev` - start the Vite preview on `127.0.0.1:1421`.
 - `npm test` - run frontend unit and component tests with Vitest.
 - `npm run build` - type-check and build the React frontend.
 - `npm run release:check` - run frontend tests, frontend production build, and
@@ -56,30 +48,12 @@ Excluded from MVP:
 - `npm run tauri:build:mac` - build local macOS `.app` and `.dmg` bundles.
 - `npm run tauri:build:windows` - build local Windows NSIS and MSI installers.
 - `npm run tauri:build:linux` - build local Linux DEB and AppImage bundles.
-- `cargo check` from `src-tauri` - check the Rust/Tauri backend.
-- `cargo test` from `src-tauri` - run Rust unit tests.
 
-Remote file editing uses SFTP over the configured SSH connection. Text saves are
-guarded by metadata versions and create backups under `.codex-devops-backups`.
-Command presets render project/server variables, run over the configured SSH
-connection, stream live output, and store bounded run history in SQLite.
-Command output and history are redacted for common secret-looking values, and
-YAML import creates a SQLite backup before applying changes.
-
-## Release
+## Release Builds
 
 GitHub Actions builds unsigned release bundles for macOS, Windows, and Linux.
 Push a version tag such as `v0.1.0`, or run the `Release` workflow manually, and
 GitHub will create a draft release with platform artifacts attached.
 
-Expected artifacts:
-
-- macOS: universal `.dmg` and `.app` bundle.
-- Windows: NSIS setup `.exe` and `.msi` installer.
-- Linux: `.deb` package and `.AppImage`.
-
-Before publishing the draft release, run `npm run release:check` locally and
-review `docs/release-checklist.md`.
-
-The bundles are unsigned for now, so macOS Gatekeeper and Windows SmartScreen may
-show warnings until code signing is configured.
+Before publishing a draft release, run `npm run release:check` locally and review
+`docs/release-checklist.md`.
