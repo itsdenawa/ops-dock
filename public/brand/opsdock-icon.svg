@@ -1,0 +1,76 @@
+<svg width="512" height="320" viewBox="0 0 512 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>OpsDock icon</title>
+  <desc>OpsDock O+D monogram matched to the reference proportions.</desc>
+
+  <!-- D outer shell -->
+  <path d="
+    M228 42
+    H350
+    C425 42 472 88 472 160
+    C472 232 425 278 350 278
+    H228
+    L270 236
+    H350
+    C397 236 426 207 426 160
+    C426 113 397 84 350 84
+    H270
+    L228 42
+    Z
+  " fill="#252B38"/>
+
+  <!-- Terminal inner panel -->
+  <path d="
+    M250 86
+    H347
+    C391 86 416 112 416 160
+    C416 208 391 234 347 234
+    H250
+    L286 198
+    H347
+    C368 198 380 186 380 160
+    C380 134 368 122 347 122
+    H286
+    L250 86
+    Z
+  " fill="#FFFFFF"/>
+
+  <!-- O ring -->
+  <path
+    fill="#3164E8"
+    fill-rule="evenodd"
+    d="
+      M150 38
+      A122 122 0 1 0 150 282
+      A122 122 0 0 0 150 38
+      Z
+
+      M150 84
+      A76 76 0 1 1 150 236
+      A76 76 0 0 1 150 84
+      Z
+    "
+  />
+
+  <!-- O split -->
+  <rect x="18" y="150" width="264" height="20" rx="3" fill="#FFFFFF"/>
+
+  <!-- Terminal prompt -->
+  <path
+    d="M306 116L332 142L306 168"
+    stroke="#252B38"
+    stroke-width="12"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <path
+    d="M342 168H374"
+    stroke="#252B38"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+
+  <!-- Status indicators -->
+  <rect x="294" y="198" width="26" height="26" rx="7" fill="#3164E8"/>
+  <rect x="330" y="198" width="26" height="26" rx="7" fill="#4A7FE9"/>
+  <rect x="366" y="198" width="26" height="26" rx="7" fill="#1FB8AA"/>
+</svg>

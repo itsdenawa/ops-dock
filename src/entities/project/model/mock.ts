@@ -1,0 +1,42 @@
+import type { Project } from "./types";
+
+export const mockProjects: Project[] = [
+  {
+    id: "project-api",
+    name: "API",
+    environment: "production",
+    serverId: "srv-prod",
+    remotePath: "/srv/api",
+    repoUrl: "https://github.com/example/api",
+    healthUrl: "https://api.example.com/health",
+    status: "ok",
+    tags: ["api", "customer"],
+    createdAt: "2026-06-06T18:00:00Z",
+    updatedAt: "2026-06-06T18:20:00Z",
+  },
+  {
+    id: "project-web",
+    name: "Web Portal",
+    environment: "production",
+    serverId: "srv-prod",
+    remotePath: "/srv/web",
+    repoUrl: "https://github.com/example/web",
+    healthUrl: "https://example.com/health",
+    status: "ssl_expiring",
+    tags: ["frontend", "ssl"],
+    createdAt: "2026-06-06T18:00:00Z",
+    updatedAt: "2026-06-06T18:12:00Z",
+  },
+  {
+    id: "project-worker",
+    name: "Queue Worker",
+    environment: "staging",
+    serverId: "srv-stage",
+    remotePath: "/srv/worker",
+    repoUrl: "https://github.com/example/worker",
+    status: "payment_due",
+    tags: ["worker", "billing"],
+    createdAt: "2026-06-06T18:00:00Z",
+    updatedAt: "2026-06-06T18:11:00Z",
+  },
+];

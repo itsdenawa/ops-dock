@@ -1,0 +1,28 @@
+[package]
+name = "ops-dock"
+version = "0.1.0"
+description = "Local desktop operations project manager"
+authors = ["OpsDock"]
+edition = "2021"
+
+[lib]
+name = "ops_dock_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+keyring = "4.0.1"
+keyring-core = "1.0.0"
+russh = { version = "0.61.2", default-features = false, features = ["flate2", "ring", "rsa"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+russh-sftp = "2.1.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+tauri = { version = "2", features = [] }
+time = { version = "0.3", features = ["formatting"] }
+tokio = { version = "1", features = ["io-util", "macros", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }
